@@ -21,7 +21,10 @@ docs/adding-an-entry.md    the template and the house rules
 ```
 
 `entries/` is the source of truth. `data/directory.json` is a build artifact
-and is committed so a static frontend can fetch one file and be done.
+and is committed so a static frontend can fetch one file and be done. The build
+is deterministic — no build timestamp is baked in — so CI can rebuild and diff
+it to catch an index committed stale. Freshness comes from each entry's
+`last_verified` and from git.
 
 ## Build
 
