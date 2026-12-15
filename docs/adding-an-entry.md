@@ -42,9 +42,11 @@ Commit `entries/`, `sources/`, `sources/SHA256SUMS` and the rebuilt
 - **Nothing inferred into the front matter.** If the page does not say whether
   freelancers are accepted, the field is `null`, not a guess. The guess goes in
   the prose, marked as one.
-- **`response_tracking` is counts, not grievance.** Requests sent, replies
-  received, bounces, median turnaround. Characterising a body's conduct belongs
-  in reporting, not in a reference table other people will cite.
+- **Contact history does not go in this repo.** Requests sent, replies
+  received, bounces and turnaround live in the private sibling repo
+  `request-for-comment-directory-tracking`, keyed on the same slug. Nothing in
+  a public entry should let a body infer how often it has been asked, or
+  whether it answered.
 - **Re-verify on a cadence.** `last_verified` is the date a human last loaded
   the page, not the date the entry was written. A stale entry with an honest
   date is more useful than a fresh-looking one.
@@ -95,13 +97,6 @@ source:
   capture_file: sources/example-body/example-body-example-gc-ca-20260101.pdf
   capture_sha256: null
   capture_note: null
-response_tracking:
-  requests_sent: 0
-  responses_received: 0
-  bounces: 0
-  median_response_hours: null
-  last_contacted: null
-  notes: null
 tags: []
 see_also: []
 last_verified: 2026-01-01

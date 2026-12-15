@@ -2,9 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Prime-Rogue-Inc-Corporate/request-for-comment-directory/schema/entry.schema.json",
   "title": "Request for Comment Directory entry",
-  "description": "YAML front matter of a file in entries/. The body below the front matter is free-form wiki prose.",
+  "description": "YAML front matter of a file in entries/. The body below the front matter is free-form wiki prose. Contact history is deliberately absent: it lives in the private sibling repo request-for-comment-directory-tracking, joined on slug.",
   "type": "object",
-  "required": ["slug", "name", "country", "jurisdiction", "org_type", "media_contact", "source", "last_verified"],
+  "required": [
+    "slug",
+    "name",
+    "country",
+    "jurisdiction",
+    "org_type",
+    "media_contact",
+    "source",
+    "last_verified"
+  ],
   "additionalProperties": false,
   "properties": {
     "slug": {
@@ -12,21 +21,53 @@
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "description": "Stable URL key. Must match the filename stem. Never reused, never renamed once published."
     },
-    "name": { "type": "string", "description": "Official English name of the body." },
-    "name_fr": { "type": ["string", "null"], "description": "Official French name, where the body has one." },
-    "acronym": { "type": ["string", "null"] },
+    "name": {
+      "type": "string",
+      "description": "Official English name of the body."
+    },
+    "name_fr": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Official French name, where the body has one."
+    },
+    "acronym": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "aliases": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "Other names, acronyms and former names the body is searched under."
     },
-    "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2." },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2."
+    },
     "jurisdiction": {
       "type": "string",
-      "enum": ["federal", "provincial", "territorial", "municipal", "regional", "international", "private", "other"]
+      "enum": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal",
+        "regional",
+        "international",
+        "private",
+        "other"
+      ]
     },
     "subdivision": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "ISO 3166-2 code for a provincial/territorial/municipal body, e.g. CA-AB."
     },
     "org_type": {
@@ -49,20 +90,76 @@
         "other"
       ]
     },
-    "portfolio": { "type": ["string", "null"], "description": "Parent portfolio or ministry." },
-    "parent": { "type": ["string", "null"], "description": "Slug of a parent entry in this directory." },
-    "status": { "type": "string", "enum": ["active", "renamed", "dissolved", "merged"], "default": "active" },
+    "portfolio": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parent portfolio or ministry."
+    },
+    "parent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Slug of a parent entry in this directory."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "renamed",
+        "dissolved",
+        "merged"
+      ],
+      "default": "active"
+    },
     "media_contact": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "email": { "type": ["string", "null"] },
-        "email_alt": { "type": "array", "items": { "type": "string" } },
-        "phone": { "type": ["string", "null"] },
-        "phone_after_hours": { "type": ["string", "null"] },
-        "web_form": { "type": ["string", "null"] },
-        "mailing_address": { "type": ["string", "null"] },
-        "social": { "type": "array", "items": { "type": "string" } },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "email_alt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone_after_hours": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "web_form": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mailing_address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "social": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "named_officers": {
           "type": "array",
           "description": "Named spokespeople, where the body publishes them.",
@@ -70,74 +167,194 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "name": { "type": "string" },
-              "title": { "type": ["string", "null"] },
-              "email": { "type": ["string", "null"] },
-              "phone": { "type": ["string", "null"] }
+              "name": {
+                "type": "string"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             },
-            "required": ["name"]
+            "required": [
+              "name"
+            ]
           }
         }
       }
     },
     "hours": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
       "properties": {
-        "days": { "type": ["string", "null"] },
-        "open": { "type": ["string", "null"] },
-        "close": { "type": ["string", "null"] },
-        "timezone_as_stated": { "type": ["string", "null"], "description": "Verbatim as the body states it." },
-        "timezone_iana": { "type": ["string", "null"], "description": "Our reading of it, for scheduling." },
-        "closed_on": { "type": "array", "items": { "type": "string" } },
-        "after_hours": { "type": ["string", "null"] },
-        "note": { "type": ["string", "null"] }
+        "days": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "close": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone_as_stated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Verbatim as the body states it."
+        },
+        "timezone_iana": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Our reading of it, for scheduling."
+        },
+        "closed_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "after_hours": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "media_only": {
-      "type": ["boolean", "null"],
+      "type": [
+        "boolean",
+        "null"
+      ],
       "description": "The body states the channel is for media enquiries only."
     },
     "freelancers_accepted": {
-      "type": ["boolean", "null"],
+      "type": [
+        "boolean",
+        "null"
+      ],
       "description": "The body's own guidance contemplates freelance journalists."
     },
-    "credential_required": { "type": ["boolean", "null"] },
+    "credential_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "required_in_request": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "What the body asks a request for comment to contain."
     },
-    "languages": { "type": "array", "items": { "type": "string" } },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["url", "captured"],
+      "required": [
+        "url",
+        "captured"
+      ],
       "properties": {
-        "url": { "type": "string", "format": "uri" },
-        "page_date_modified": { "type": ["string", "null"], "format": "date" },
-        "captured": { "type": "string", "format": "date" },
-        "capture_file": { "type": ["string", "null"], "description": "Path in sources/ to the archived snapshot." },
-        "capture_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
-        "capture_note": { "type": ["string", "null"] }
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "page_date_modified": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "captured": {
+          "type": "string",
+          "format": "date"
+        },
+        "capture_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Path in sources/ to the archived snapshot."
+        },
+        "capture_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "capture_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
-    "response_tracking": {
-      "type": ["object", "null"],
-      "description": "Observed behaviour of the channel in our own reporting. Facts only.",
-      "additionalProperties": false,
-      "properties": {
-        "requests_sent": { "type": ["integer", "null"], "minimum": 0 },
-        "responses_received": { "type": ["integer", "null"], "minimum": 0 },
-        "bounces": { "type": ["integer", "null"], "minimum": 0 },
-        "median_response_hours": { "type": ["number", "null"], "minimum": 0 },
-        "last_contacted": { "type": ["string", "null"], "format": "date" },
-        "notes": { "type": ["string", "null"] }
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
       }
     },
-    "tags": { "type": "array", "items": { "type": "string" } },
-    "see_also": { "type": "array", "items": { "type": "string" }, "description": "Slugs of related entries." },
-    "last_verified": { "type": "string", "format": "date" },
-    "verified_by": { "type": ["string", "null"] }
+    "see_also": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Slugs of related entries."
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "verified_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
   }
 }

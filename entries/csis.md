@@ -55,13 +55,6 @@ source:
   capture_file: sources/csis/csis-media-enquiries-canada-ca-20261214.pdf
   capture_sha256: 24443afb8413baa007896d54b3917e1271cd55c53c52c64ffe6937676e9238ad
   capture_note: Print-to-PDF of the live page, captured 2026-12-14 22:00 America/Edmonton.
-response_tracking:
-  requests_sent: 0
-  responses_received: 0
-  bounces: 0
-  median_response_hours: null
-  last_contacted: null
-  notes: null
 tags:
   - national-security
   - intelligence

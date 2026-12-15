@@ -45,12 +45,17 @@ snapshot.
 
 ## What an entry claims
 
-Only what the body itself published, plus our own observed contact history in
-`response_tracking`. Hours, required fields and restrictions are recorded as
-the page states them; where our reading of a stated term differs from its
+Only what the body itself published. Hours, required fields and restrictions
+are recorded as the page states them; where our reading of a stated term differs from its
 literal meaning (a page that says EST rather than ET, say), both go in the
 notes. Every entry carries the URL, the page's own date modified, our capture
 date, and the hash of the capture.
+
+Contact history — requests sent, replies received, bounces, turnaround — is
+**not** in this repo. It lives in the private sibling
+`request-for-comment-directory-tracking`, joined on the same slug, so a body
+cannot read off how often it has been asked or whether it answered. The schema
+here rejects a `response_tracking` block outright.
 
 ## Coverage
 
