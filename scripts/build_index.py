@@ -17,7 +17,7 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -121,9 +121,13 @@ def main() -> int:
         for tag in entry.get("tags") or []:
             tags.setdefault(tag, []).append(entry["slug"])
 
+    # No build timestamp: the index must be byte-identical for identical inputs,
+    # or CI cannot tell a stale index from a fresh rebuild. Freshness comes from
+    # the entries themselves and from git.
     payload = {
-        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "schema": "schema/entry.schema.json",
+        "latest_verified": max((e["last_verified"] for e in entries), default=None),
+        "oldest_verified": min((e["last_verified"] for e in entries), default=None),
         "count": len(entries),
         "tags": {k: sorted(v) for k, v in sorted(tags.items())},
         "entries": entries,

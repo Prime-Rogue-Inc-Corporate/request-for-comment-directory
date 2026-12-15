@@ -1,6 +1,7 @@
 {
-  "generated": "2026-12-15T04:11:38+00:00",
   "schema": "schema/entry.schema.json",
+  "latest_verified": "2026-12-14",
+  "oldest_verified": "2026-12-14",
   "count": 1,
   "tags": {
     "canada": [
